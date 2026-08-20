@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Full-stack complaint registry and community website/app for TVK Marappalam Village",
   "scripts": {
-    "start": "npm run dev",
+    "start": "node backend/index.js",
     "install-all": "npm install && npm install --prefix backend && npm install --prefix website && npm install --prefix mobile",
     "dev-backend": "npm run dev --prefix backend",
     "dev-website": "npm run dev --prefix website",
@@ -11,12 +11,18 @@
     "android": "npm run android --prefix mobile",
     "ios": "npm run ios --prefix mobile",
     "dev": "concurrently \"npm run dev-backend\" \"npm run dev-website\"",
+    "build": "npm run build --prefix website",
     "build-website": "npm run build --prefix website",
-    "predeploy": "npm run build-website",
+    "predeploy": "npm run build",
     "deploy": "gh-pages -d website/dist"
   },
   "dependencies": {
-    "concurrently": "^8.2.2"
+    "concurrently": "^8.2.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.5.2",
+    "multer": "^1.4.5-lts.1"
   },
   "devDependencies": {
     "gh-pages": "^6.3.0"
