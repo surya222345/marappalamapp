@@ -519,7 +519,7 @@ function App() {
             <button className={`nav-link ${activeTab === 'news' ? 'active' : ''}`} onClick={() => setActiveTab('news')}>{t('navNews')}</button>
             <button className={`nav-link ${activeTab === 'events' ? 'active' : ''}`} onClick={() => setActiveTab('events')}>{t('navEvents')}</button>
             <button className={`nav-link ${activeTab === 'leadership' ? 'active' : ''}`} onClick={() => setActiveTab('leadership')}>{t('navLeadership')}</button>
-            <a href={`${BACKEND_URL}/download/apk`} download="TVK_Marappalam_Mobile.apk" className="nav-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}>
+            <a href="./TVK_Marappalam_Mobile.apk" download="TVK_Marappalam_Mobile.apk" className="nav-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', textDecoration: 'none' }}>
               <Phone size={14} /> {t('navDownloadApp')}
             </a>
             
@@ -571,7 +571,7 @@ function App() {
                   <button className="btn btn-secondary" onClick={() => setActiveTab('track')}>
                     <Search size={18} /> {t('heroTrackBtn')}
                   </button>
-                  <a href={`${BACKEND_URL}/download/apk`} download="TVK_Marappalam_Mobile.apk" className="btn btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none', color: 'var(--color-primary)' }}>
+                  <a href="./TVK_Marappalam_Mobile.apk" download="TVK_Marappalam_Mobile.apk" className="btn btn-outline" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', textDecoration: 'none', color: 'var(--color-primary)' }}>
                     <Phone size={18} /> {t('navDownloadApp')}
                   </a>
                 </div>
