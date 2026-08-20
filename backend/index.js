@@ -43,7 +43,7 @@ app.get(['/download-apk', '/download/apk', '/api/download/apk', '/tvk_marappalam
 });
 
 // Health check endpoint
-app.get('/health', (req, res) => {
+app.get(['/', '/health'], (req, res) => {
   res.json({ status: 'ok', app: 'TVK Marappalam API', time: new Date().toISOString() });
 });
 
@@ -525,6 +525,6 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on port ${PORT}`);
 });
