@@ -8,18 +8,13 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const MONGODB_URI = process.env.MONGODB_URI;
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/marappalam';
 
-if (MONGODB_URI) {
-  mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 5000 })
-    .then(() => console.log('Connected to MongoDB Atlas'))
-    .catch(err => console.error('MongoDB connection error:', err.message));
-} else {
-  console.warn('MONGODB_URI not set. Trying local MongoDB with timeout...');
-  mongoose.connect('mongodb://127.0.0.1:27017/marappalam', { serverSelectionTimeoutMS: 3000 })
-    .then(() => console.log('Connected to local MongoDB'))
-    .catch(err => console.warn('Local MongoDB connection unavailable:', err.message));
-}
+console.log('Connecting to MongoDB:', MONGODB_URI.includes('@') ? MONGODB_URI.replace(/\/\/.*@/, '//<hidden>@') : MONGODB_URI);
+
+mongoose.connect(MONGODB_URI, { serverSelectionTimeoutMS: 5000 })
+  .then(() => console.log('✅ Connected to MongoDB successfully'))
+  .catch(err => console.error('❌ MongoDB connection error:', err.message));
 
 // --- Schemas ---
 
