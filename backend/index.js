@@ -26,11 +26,12 @@ if (!fs.existsSync(UPLOADS_DIR)) {
 app.use('/uploads', express.static(UPLOADS_DIR));
 
 // Serve APK file for download
-app.get(['/download-apk', '/download/apk', '/api/download/apk'], (req, res) => {
+app.get(['/download-apk', '/download/apk', '/api/download/apk', '/tvk_marappalam_mobile.apk'], (req, res) => {
+  const localApk = path.join(__dirname, 'tvk_marappalam_mobile.apk');
   const uploadsApk = path.join(__dirname, 'uploads', 'tvk_marappalam_mobile.apk');
   const rootApk = path.join(__dirname, '..', 'tvk_marappalam_mobile.apk');
   
-  const targetApk = fs.existsSync(uploadsApk) ? uploadsApk : (fs.existsSync(rootApk) ? rootApk : null);
+  const targetApk = [localApk, uploadsApk, rootApk].find(p => fs.existsSync(p));
 
   if (targetApk) {
     res.setHeader('Content-Type', 'application/vnd.android.package-archive');
