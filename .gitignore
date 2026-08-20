@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Expo & Mobile
+.expo/
+**/.expo/
+.gradle-home/
+**/.gradle-home/
+mobile/android/.gradle/
+mobile/android/app/build/
+
+# Build outputs
+website/dist/
+dist/
+
+# Executables and large temporary binaries
+cloudflared.exe
+*.log
+tunnel_out.txt
+apk_build.log
+TVK_Marappalam_App.apk
+test_download.apk
+tvk_marappalam_mobile.apk
+
+# Environment variables
+.env
+.env.local
+
+# OS / Editor files
+.DS_Store
+.vscode/
+.idea/

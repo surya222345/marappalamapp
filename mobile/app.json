@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "TVK Marappalam Mobile",
+    "slug": "tvk-marappalam-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "com.tvk.marappalam.mobile"
+    },
+    "ios": {
+      "bundleIdentifier": "com.tvk.marappalam.mobile"
+    },
+    "splash": {
+      "backgroundColor": "#1e0b11"
+    }
+  }
+}

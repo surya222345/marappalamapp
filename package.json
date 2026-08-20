@@ -1,0 +1,24 @@
+{
+  "name": "tvk-marappalam-portal",
+  "version": "1.0.0",
+  "description": "Full-stack complaint registry and community website/app for TVK Marappalam Village",
+  "scripts": {
+    "start": "npm run dev",
+    "install-all": "npm install && npm install --prefix backend && npm install --prefix website && npm install --prefix mobile",
+    "dev-backend": "npm run dev --prefix backend",
+    "dev-website": "npm run dev --prefix website",
+    "dev-mobile": "npm run start --prefix mobile",
+    "android": "npm run android --prefix mobile",
+    "ios": "npm run ios --prefix mobile",
+    "dev": "concurrently \"npm run dev-backend\" \"npm run dev-website\"",
+    "build-website": "npm run build --prefix website",
+    "predeploy": "npm run build-website",
+    "deploy": "gh-pages -d website/dist"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}
