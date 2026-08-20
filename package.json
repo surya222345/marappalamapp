@@ -11,7 +11,7 @@
     "android": "npm run android --prefix mobile",
     "ios": "npm run ios --prefix mobile",
     "dev": "concurrently \"npm run dev-backend\" \"npm run dev-website\"",
-    "build": "npm run build --prefix website",
+    "build": "npm install --prefix website && npm run build --prefix website",
     "build-website": "npm run build --prefix website",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d website/dist"
